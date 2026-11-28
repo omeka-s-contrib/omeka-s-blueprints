@@ -10,7 +10,7 @@ import { validatorFor, errorsText } from "./ajv.mjs";
 const root = fileURLToPath(new URL("..", import.meta.url));
 const resolutionDir = join(root, "fixtures/resolution");
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
-const ERRORS = ["outside-root", "outside-repository", "encoded-separator"];
+const ERRORS = ["outside-root", "outside-repository", "encoded-separator", "invalid-encoding"];
 
 const cases = existsSync(resolutionDir)
   ? readdirSync(resolutionDir).filter((d) => statSync(join(resolutionDir, d)).isDirectory())

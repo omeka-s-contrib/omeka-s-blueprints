@@ -17,8 +17,7 @@ Every top-level key of a blueprint, its fields and how consumers read them.
   when a consumer resolves it.
 - **Relative paths** resolve against the file that declares them: the blueprint or an imported
   file. They are URL references, as in HTML: write `%`, `#` and `?` percent-encoded
-  (`notes%231.pdf`); the schema rejects an unencoded `#` or `?`, a malformed escape (`100%.pdf`)
-  and control characters, written or encoded (`%0A`); other characters may be written as they are or encoded (`My File.pdf` or
+  (`notes%231.pdf`); other characters may be written as they are or encoded (`My File.pdf` or
   `My%20File.pdf`), but not `/` and `\` (`%2F`, `%5C`). Absolute paths and leading whitespace are
   rejected. Write them with `./`; paths without it are still valid, unless they start like a URL
   scheme (`notes:` in `./notes:1.json`).
@@ -233,14 +232,23 @@ The schema identifies the form of a source; it does not check that it is safe. A
 - stops with an error on an `$import` cycle: a file that imports itself, directly or through other
   files. Two imports are the same file when they have the same real path, or the same URL after
   redirects;
-- rejects an unencoded `#` or `?` in a relative path, and a segment that does not decode to UTF-8,
-  also in a blueprint that was not validated;
+- reads the characters of a relative path as in the table below;
 - keeps a repository source (a git source or an `http(s)://` repository URL) inside its repository:
   a `..` segment, also percent-encoded, in the owner, group, repository, ref or path is an error,
   checked on the source as written, before any URL normalization; a `/blob/` URL turned into a raw
   URL stays inside its repository too;
 - never passes a ref to git as an option;
 - does not show credentials from a URL in its output.
+
+| In a relative path | A consumer |
+|---|---|
+| `%XX` of any other character (`%20`, `%23`, `%25`) | decodes it to read a local file |
+| `%2F`, `%5C` | rejects it: `encoded-separator` |
+| `%2e%2e`, `..\` | checks the root after decoding |
+| `%` without two hex digits (`100%.pdf`, `a%zz.pdf`) | rejects it: `invalid-encoding` |
+| escapes that don't decode to UTF-8 (`%FF`, `%C3`) | rejects it: `invalid-encoding` |
+| a control character, written or encoded (`%00`–`%1F`, `%7F`) | rejects it: `invalid-encoding` |
+| an unencoded `#` or `?` | rejects it: `invalid-encoding` |
 
 `fixtures/resolution/` has the expected results to test a resolver against.
 
