@@ -6,7 +6,11 @@ Every top-level key of a blueprint, its fields and how consumers read them.
 
 - **Strict keys.** Unknown keys are rejected. Only top-level keys that start with `x-` are free-form.
 - **`$import`.** Any list entry can be `{ "$import": "path-or-url" }`. The file it points to holds more entries of the same list (or a single entry), spliced in place.
-- **Last one wins.** When two entries describe the same thing, the later one applies and consumers should warn.
+- **Duplicates merge into the first.** After imports, two entries of a list with the same identity
+  (see the table below) describe the same thing. The later one is shallow-merged into the first:
+  each field it gives replaces the earlier value as a whole, the others are kept, and the entry
+  keeps its first position, so the install order of modules does not change. Consumers should warn
+  when the later entry changes something. An entry without an identity keeps its place.
 - **Sources.** A `source`, an `$import` and a media `url` are a relative path, an `http(s)://` URL
   or a git source (`gh:`, `gl:` or `git@host:`). A git repository is `gh:owner/repo[#ref]`,
   `git@host:path.git[#ref]`, an `http(s)://` URL whose path ends in `.git`, or
@@ -37,6 +41,27 @@ Every top-level key of a blueprint, its fields and how consumers read them.
   { "$import": "./partials/modules.json" }
 ]
 ```
+
+The identity of an entry, compared without case:
+
+| List | Identity |
+|---|---|
+| `modules`, `themes` | `name`, or the name string |
+| `files` | `destination` |
+| `vocabularies` | `namespaceUri` |
+| `resourceTemplates` | `label`, or `source` without a label |
+| `users` | `email` |
+| `sites` | `slug`, or `title` without a slug |
+| `itemSets`, `items` | `title` |
+
+```json
+"modules": [
+  { "$import": "./partials/modules.json" },
+  { "name": "Common", "version": "3.4.72" }
+]
+```
+
+`Common` keeps the place and the `state` that `modules.json` gives it; only its version changes.
 
 ## `install`
 

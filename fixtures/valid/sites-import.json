@@ -1,0 +1,7 @@
+{
+    "$schema": "../../assets/schema/blueprint-schema.json",
+    "sites": [
+        { "$import": "./partials/sites/sites-extra.json" },
+        { "title": "Archive", "slug": "archive" }
+    ]
+}

@@ -26,6 +26,7 @@ Lists shared with `$import` can be validated on their own, with the schema under
 | `resourceTemplates` | [`schema/v0/partials/resourceTemplates.schema.json`](https://omeka-s-contrib.github.io/omeka-s-blueprints/schema/v0/partials/resourceTemplates.schema.json) |
 | `settings` | [`schema/v0/partials/settings.schema.json`](https://omeka-s-contrib.github.io/omeka-s-blueprints/schema/v0/partials/settings.schema.json) |
 | `users` | [`schema/v0/partials/users.schema.json`](https://omeka-s-contrib.github.io/omeka-s-blueprints/schema/v0/partials/users.schema.json) |
+| `sites` | [`schema/v0/partials/sites.schema.json`](https://omeka-s-contrib.github.io/omeka-s-blueprints/schema/v0/partials/sites.schema.json) |
 
 ## Source fields
 
