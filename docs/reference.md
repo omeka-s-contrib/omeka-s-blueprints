@@ -231,14 +231,28 @@ The schema identifies the form of a source; it does not check that it is safe. A
 - rejects a segment of a relative path that decodes to `/` or `\` (`%2F`, `%5C`), whether the
   blueprint comes from disk or from a URL;
 - to read a local file, decodes each segment of the result; a URL is fetched as it is;
-- may reject an unencoded `?` or `#` in a relative path to a local file: as a URL reference it
-  starts a query or a fragment, so `./notes#1.pdf` names `notes`;
-- keeps a repository source (a git source or an `https://` repository URL) inside its repository:
+- compares the real path of a local file with the real path of the root, so a symbolic link inside
+  the root (a cloned repository can hold `data -> /`) cannot leave it;
+- stops with an error on an `$import` cycle: a file that imports itself, directly or through other
+  files. Two imports are the same file when they have the same real path, or the same URL after
+  redirects;
+- reads the characters of a relative path as in the table below;
+- keeps a repository source (a git source or an `http(s)://` repository URL) inside its repository:
   a `..` segment, also percent-encoded, in the owner, group, repository, ref or path is an error,
   checked on the source as written, before any URL normalization; a `/blob/` URL turned into a raw
   URL stays inside its repository too;
 - never passes a ref to git as an option;
 - does not show credentials from a URL in its output.
+
+| In a relative path | A consumer |
+|---|---|
+| `%XX` of any other character (`%20`, `%23`, `%25`) | decodes it to read a local file |
+| `%2F`, `%5C` | rejects it: `encoded-separator` |
+| `%2e%2e`, `..\` | checks the root after decoding |
+| `%` without two hex digits (`100%.pdf`, `a%zz.pdf`) | rejects it: `invalid-encoding` |
+| escapes that don't decode to UTF-8 (`%FF`, `%C3`) | rejects it: `invalid-encoding` |
+| a control character, written or encoded (`%00`–`%1F`, `%7F`) | rejects it: `invalid-encoding` |
+| an unencoded `#` or `?` | rejects it: `invalid-encoding` |
 
 `fixtures/resolution/` has the expected results to test a resolver against.
 
