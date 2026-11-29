@@ -1,5 +1,6 @@
 {
     "$schema": "../../../assets/schema/blueprint-schema.json",
+    "install": { "source": "./core/omeka-s.zip" },
     "files": [
         { "source": "./config/a.php", "destination": "config/a.php" },
         { "source": "config/b.php", "destination": "config/b.php" },

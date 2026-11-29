@@ -1,4 +1,5 @@
 [
+    { "in": "blueprint.json", "pointer": "/install/source", "resolved": { "path": "core/omeka-s.zip" } },
     { "in": "blueprint.json", "pointer": "/files/0/source", "resolved": { "path": "config/a.php" } },
     { "in": "blueprint.json", "pointer": "/files/1/source", "resolved": { "path": "config/b.php" } },
     { "in": "blueprint.json", "pointer": "/files/2/source", "resolved": { "path": "My File.pdf" } },
