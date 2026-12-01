@@ -11,7 +11,8 @@ Blueprints are validated with a [JSON Schema](https://json-schema.org) (2020-12)
 | URL | What you get |
 |---|---|
 | [`schema/v0/blueprint-schema.json`](https://omeka-s-contrib.github.io/omeka-s-blueprints/schema/v0/blueprint-schema.json) | The latest `v0.x.y` release. It gets fixes and new optional fields, never breaking changes. Use this one. |
-| [`schema/v0.1.0/blueprint-schema.json`](https://omeka-s-contrib.github.io/omeka-s-blueprints/schema/v0.1.0/blueprint-schema.json) | That release, frozen, for exact pinning. |
+| [`schema/v0.2.0/blueprint-schema.json`](https://omeka-s-contrib.github.io/omeka-s-blueprints/schema/v0.2.0/blueprint-schema.json) | That release, frozen, for exact pinning. Same for every `vX.Y.Z` tag. |
+| [`schema/v0.1.0/blueprint-schema.json`](https://omeka-s-contrib.github.io/omeka-s-blueprints/schema/v0.1.0/blueprint-schema.json) | The first release. |
 
 ## Partials
 
