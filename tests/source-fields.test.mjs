@@ -53,6 +53,7 @@ test("the walk finds every source field", () => {
     "modules[].$import=resource", "modules[].source=addon",
     "resourceTemplates[].$import=resource", "resourceTemplates[].source=resource",
     "settings[].$import=resource",
+    "sites[].$import=resource",
     "themes[].$import=resource", "themes[].source=addon",
     "users[].$import=resource",
     "vocabularies[].$import=resource", "vocabularies[].source=resource",
