@@ -12,7 +12,7 @@ The format is independent of any implementation. Each consumer applies the parts
 Documentation, examples and the schema: <https://omeka-s-contrib.github.io/omeka-s-blueprints/>
 
 > [!NOTE]
-> Work in progress. See the [roadmap to spec v0.1](https://github.com/omeka-s-contrib/omeka-s-blueprints/issues/1).
+> Work in progress. See the [releases](https://github.com/omeka-s-contrib/omeka-s-blueprints/releases) and the [open issues](https://github.com/omeka-s-contrib/omeka-s-blueprints/issues).
 
 ## Consumers
 
@@ -59,7 +59,7 @@ Documentation, examples and the schema: <https://omeka-s-contrib.github.io/omeka
 The schema is published on GitHub Pages for every tag:
 
 - `https://omeka-s-contrib.github.io/omeka-s-blueprints/schema/v0/blueprint-schema.json`: the latest `v0.x.y` release. Use this one in `$schema` and in tools: it receives fixes and new optional fields, never breaking changes.
-- `https://omeka-s-contrib.github.io/omeka-s-blueprints/schema/v0.1.0/blueprint-schema.json`: a fixed release, for exact pinning.
+- `https://omeka-s-contrib.github.io/omeka-s-blueprints/schema/v0.2.0/blueprint-schema.json`: a fixed release, for exact pinning.
 
 Partials live next to it, under `partials/`. Do not point to `main`, it can carry unreleased breaking changes.
 
