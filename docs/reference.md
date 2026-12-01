@@ -7,10 +7,17 @@ Every top-level key of a blueprint, its fields and how consumers read them.
 - **Strict keys.** Unknown keys are rejected. Only top-level keys that start with `x-` are free-form.
 - **`$import`.** Any list entry can be `{ "$import": "path-or-url" }`. The file it points to holds more entries of the same list (or a single entry), spliced in place.
 - **Duplicates merge into the first.** After imports, two entries of a list with the same identity
-  (see the table below) describe the same thing. The later one is shallow-merged into the first:
-  each field it gives replaces the earlier value as a whole, the others are kept, and the entry
-  keeps its first position, so the install order of modules does not change. Consumers should warn
-  when the later entry changes something. An entry without an identity keeps its place.
+  (see the table below) describe the same record. Their relative paths are resolved first, each
+  against the file that declares it. Then the later entry is shallow-merged into the first: each
+  field it gives replaces the earlier value as a whole, the others are kept, and the entry keeps its
+  first position, so the install order of modules does not change. When the two entries have
+  different forms (a simple entry and a `source` entry in `itemSets` or `items`), the later one
+  replaces the first as a whole, still in the first position; a bare module or theme name counts as
+  `{ "name": … }`. Consumers should warn when the later entry changes something. An entry without
+  an identity is kept, in its place.
+- **Config errors stop the deploy.** An entry of `modules`, `themes`, `files`, `vocabularies`,
+  `resourceTemplates`, `users` or `sites` that cannot be applied stops the deploy: the content
+  depends on it. Entries of `itemSets` and `items` take `onError` (see [*Errors*](#errors)).
 - **Sources.** A `source`, an `$import` and a media `url` are a relative path, an `http(s)://` URL
   or a git source (`gh:`, `gl:` or `git@host:`). A git repository is `gh:owner/repo[#ref]`,
   `git@host:path.git[#ref]`, an `http(s)://` URL whose path ends in `.git`, or
@@ -42,17 +49,25 @@ Every top-level key of a blueprint, its fields and how consumers read them.
 ]
 ```
 
-The identity of an entry, compared without case:
+The identity of an entry, compared without case, is a field it gives in the blueprint that
+identifies the record in Omeka S:
 
 | List | Identity |
 |---|---|
 | `modules`, `themes` | `name`, or the name string |
-| `files` | `destination` |
-| `vocabularies` | `namespaceUri` |
-| `resourceTemplates` | `label`, or `source` without a label |
 | `users` | `email` |
-| `sites` | `slug`, or `title` without a slug |
-| `itemSets`, `items` | `title` |
+| `vocabularies` | `namespaceUri` |
+| `resourceTemplates` | `label`, when the entry gives one |
+| `sites` | `slug`, when the entry gives one |
+| `itemSets`, `items` | `title`, when the entry gives one |
+| `files` | none |
+
+Consumers don't read the files an entry points to, so a template without `label` or a `source`
+entry without `title` doesn't merge, even when its file has the same label or title as another
+entry. Two different records with the same `title` in a list merge into one: give them different
+titles, or leave `title` out of a `source` entry. A site without `slug` doesn't merge, and Omeka S
+makes its slug unique. Every `files` entry is applied, in order: a later file with the same
+`destination` overwrites the earlier one on disk.
 
 ```json
 "modules": [
@@ -61,7 +76,8 @@ The identity of an entry, compared without case:
 ]
 ```
 
-`Common` keeps the place and the `state` that `modules.json` gives it; only its version changes.
+`Common` keeps the place and the `state` that `modules.json` gives it; only its version changes,
+unless `modules.json` gives it a ZIP or a `#ref` in `source`, which still wins over `version`.
 
 ## `install`
 
@@ -194,7 +210,7 @@ An entry of `itemSets` or `items` can instead point to a portable JSON-LD file w
 | Field | Type | Description |
 |---|---|---|
 | `source` | string, required | Path or URL to the JSON-LD file (see [*Sources*](#common-rules)). |
-| `title` | string | The title in the file. Only used in messages, and so that a simple item can name a source item set in `itemSets`. |
+| `title` | string | The title in the file. It identifies the entry in the blueprint (see [*Common rules*](#common-rules)), lets a simple item name a source item set in `itemSets`, and is used in messages. |
 | `sites` | list of strings | Items only. Slugs or titles that replace the file's `o:site`. |
 | `media` | list | Items only. As in a simple item. |
 
